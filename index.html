@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alfredo Design School · v1.1</title>
+<meta name="description" content="Learn design from the art you love. A curriculum of breakdowns and rebuilds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --ink:#F2ECDE; --dim:#8A8377; --accent:#E8621C;
+  --frame:#26241F; --card:#141311;
+  --atom:#0B72F0; --molecule:#E4007C; --organism:#2FBF71;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:17px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 20px}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+/* header */
+header{padding:56px 0 8px}
+.kicker{
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--dim); display:flex; align-items:center; gap:14px;
+}
+.kicker::after{content:""; flex:1; height:1px; background:var(--frame)}
+h1{font-size:clamp(46px,13vw,84px); line-height:1.0; letter-spacing:-.02em; margin:18px 0 6px; font-weight:700}
+h1 .dot{color:var(--accent)}
+.lede{color:var(--ink); font-size:18px; margin-top:14px}
+.sub{color:var(--dim); font-size:15px; margin-top:6px}
+.cta{
+  display:inline-flex; align-items:center; gap:10px; margin-top:22px;
+  border:1px solid var(--accent); color:var(--accent); text-decoration:none;
+  font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.12em;
+  padding:13px 22px; border-radius:999px; min-height:44px;
+}
+.cta:hover{background:var(--accent); color:var(--bg)}
+.meta-note{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--dim); margin-top:14px}
+.meta-note a{color:var(--dim); text-decoration:underline; text-underline-offset:3px; display:inline-block; padding:12px 6px; margin:-12px -6px}
+.meta-note a:hover{color:var(--ink)}
+
+/* rule line between blocks */
+.rule{border:0; border-top:1px solid var(--frame); margin:56px 0 0}
+
+/* section head */
+section{padding:40px 0 0}
+.shead{display:flex; align-items:baseline; gap:14px; margin-bottom:10px}
+.snum{font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:13px}
+h2{font-size:clamp(26px,6vw,34px); line-height:1.15; letter-spacing:-.01em}
+.slede{color:var(--dim); font-size:15px; max-width:56ch}
+.slede+.slede{margin-top:4px}
+.slede b, .slede strong{color:var(--ink); font-weight:600}
+
+/* how it works: five steps */
+.steps{list-style:none; margin-top:22px}
+.steps li{display:flex; gap:16px; padding:14px 0; border-top:1px solid var(--frame)}
+.steps li:last-child{border-bottom:1px solid var(--frame)}
+.steps .n{font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:13px; min-width:28px; padding-top:2px}
+.steps .what{flex:1}
+.steps .what small{display:block; color:var(--dim); font-size:14px}
+.steps .word{font-weight:600}
+
+/* color key */
+.key{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px}
+.key div{border:1px solid var(--frame); border-radius:12px; padding:14px 14px 12px}
+.key .swatch{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:baseline}
+.key h4{font-size:14px; font-weight:600}
+.key small{color:var(--dim); font-size:13px}
+.key .k-atom .swatch{background:var(--atom)}
+.key .k-molecule .swatch{background:var(--molecule)}
+.key .k-organism .swatch{background:var(--organism)}
+
+/* figures + side notes */
+figure{margin-top:20px}
+figure a{display:block; border:1px solid var(--frame); border-radius:14px; overflow:hidden; min-height:44px}
+figure img{display:block; width:100%; height:auto}
+figcaption{
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dim); padding:10px 2px 0;
+}
+.parts{margin-top:16px; list-style:none; border:1px solid var(--frame); border-radius:14px; padding:6px 16px; background:var(--card)}
+.parts li{display:flex; gap:12px; padding:12px 0; border-top:1px dashed var(--frame); font-size:15px}
+.parts li:first-child{border-top:0}
+.parts li b{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; min-width:104px; padding-top:3px}
+.parts .p-atom b{color:var(--atom)}
+.parts .p-molecule b{color:var(--molecule)}
+.parts .p-organism b{color:var(--organism)}
+.parts .p-neutral b{color:var(--dim)}
+.parts .p-accent b{color:var(--accent)}
+
+/* watch + do-first panels */
+.panelrow{display:grid; gap:12px; grid-template-columns:1fr; margin-top:20px}
+@media(min-width:640px){.panelrow{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--frame); border-radius:14px; padding:18px; background:var(--card)}
+.panel h4{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); font-weight:600}
+.panel .t{font-size:16px; font-weight:600; margin-top:8px}
+.panel small{display:block; color:var(--dim); font-size:13px; margin-top:2px}
+.panel a{
+  display:inline-block; margin-top:14px; color:var(--accent); text-decoration:none;
+  font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.1em;
+  border:1px solid var(--accent); border-radius:999px; padding:9px 18px; min-height:44px; line-height:2.2em;
+}
+.panel a:hover{background:var(--accent); color:var(--bg)}
+
+/* tracks */
+.tracks{display:grid; gap:14px; margin-top:22px}
+.track{border:1px solid var(--frame); border-radius:16px; padding:18px; background:var(--card)}
+.track .tk{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+.track h3{font-size:21px; margin-top:8px; letter-spacing:-.01em}
+.track .by{color:var(--dim); font-size:14px; margin-top:2px}
+.track .idea{font-size:15px; margin-top:8px}
+.track .idea b{color:var(--accent); font-weight:600}
+.track figure{margin-top:16px}
+.track footer{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.tbtn{
+  display:inline-block; text-decoration:none; font-family:'JetBrains Mono',monospace;
+  font-size:12px; letter-spacing:.1em; padding:9px 16px; border-radius:999px;
+  min-height:44px; line-height:2.1em; border:1px solid var(--frame); color:var(--dim);
+}
+.tbtn:hover{color:var(--ink); border-color:var(--dim)}
+.tbtn.hot{border-color:var(--accent); color:var(--accent)}
+.tbtn.hot:hover{background:var(--accent); color:var(--bg)}
+
+/* layers (breathing app) */
+.layer{display:grid; grid-template-columns:44px 1fr; gap:14px; margin-top:26px}
+.layer .ln{font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:14px; padding-top:4px}
+.layer h3{font-size:20px; letter-spacing:-.01em}
+.layer .lt{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin-top:2px}
+.layer figure{margin-top:12px}
+.swatches{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.swatches span{
+  font-family:'JetBrains Mono',monospace; font-size:12px; padding:6px 12px;
+  border:1px solid var(--frame); border-radius:999px; color:var(--dim); min-height:44px; display:inline-flex; align-items:center;
+}
+.swatches i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px}
+.steal{
+  margin-top:26px; border:1px solid var(--accent); border-radius:14px; padding:18px;
+  background:linear-gradient(0deg, rgba(232,98,28,.06), rgba(232,98,28,.06));
+}
+.steal h4{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent)}
+.steal p{margin-top:6px; font-size:17px}
+
+/* rebuild task */
+.task{list-style:none; counter-reset:step; margin-top:18px}
+.task li{counter-increment:step; display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--frame); font-size:16px}
+.task li::before{
+  content:"0" counter(step); font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:13px; min-width:28px; padding-top:2px;
+}
+
+/* coming next */
+.next{margin-top:22px}
+.next .row{display:flex; gap:14px; padding:13px 0; border-top:1px solid var(--frame)}
+.next .row:last-child{border-bottom:1px solid var(--frame)}
+.next .n{font-family:'JetBrains Mono',monospace; color:var(--dim); font-size:12px; min-width:78px; padding-top:2px}
+.next .n b{color:var(--accent); font-weight:600}
+.next .w{font-weight:600}
+.next .d{color:var(--dim); font-size:14px}
+
+/* how to read */
+.howto{border:1px solid var(--frame); border-radius:14px; padding:16px 18px; background:var(--card); margin-top:22px}
+.howto h4{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim)}
+.howto p{font-size:15px; color:var(--dim); margin-top:6px}
+.howto p b{color:var(--ink); font-weight:600}
+
+/* footer */
+.sitefoot{padding:48px 0 64px}
+.sitefoot p{color:var(--dim); font-size:14px}
+.sitefoot .fine{font-family:'JetBrains Mono',monospace; font-size:12px; margin-top:10px}
+.sitefoot a{color:var(--dim); display:inline-block; padding:12px 6px; margin:-12px -6px}
+.sitefoot a:hover{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Your design school · v1.1</p>
+  <h1>Alfredo Design School<span class="dot">.</span></h1>
+  <p class="lede">Learn design from the art you love.</p>
+  <p class="sub">Start with Lesson 1: The 5 levels. Then do one Rebuild task.</p>
+  <a class="cta" href="#lesson1">Open Lesson 1 ↓</a>
+  <p class="meta-note">v1.1 — remixed from <a href="https://hark.com/site/e8fbcc94-59cc-4e1a-9331-761334c5324d?hark_region=us">your Hark v1</a>: the breathing app is its own lesson now, and every image keeps its notes beside it.</p>
+</header>
+
+<hr class="rule">
+
+<section id="how">
+  <div class="shead"><span class="snum">00</span><h2>Five steps for every image.</h2></div>
+  <p class="slede">How it works.</p>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="what">Look at your saved image.<br><small><b class="word">See.</b></small></span></li>
+    <li><span class="n">02</span><span class="what">Find atoms, molecules, organisms.<br><small><b class="word">Break it down.</b></small></span></li>
+    <li><span class="n">03</span><span class="what">A color, a font, a shape.<br><small><b class="word">Steal one thing.</b></small></span></li>
+    <li><span class="n">04</span><span class="what">Make one small part yourself in Figma or ESP-Mosaico Studio.<br><small><b class="word">Rebuild.</b></small></span></li>
+    <li><span class="n">05</span><span class="what">Save your version next to the original.<br><small><b class="word">Done.</b></small></span></li>
+  </ol>
+
+  <div class="shead" style="margin-top:40px"><span class="snum" style="visibility:hidden">00</span><h2>Three colors. Three sizes.</h2></div>
+  <p class="slede">Color key.</p>
+  <div class="key">
+    <div class="k-atom"><h4><span class="swatch"></span>Blue = Atom</h4><small>Smallest piece</small></div>
+    <div class="k-molecule"><h4><span class="swatch"></span>Pink = Molecule</h4><small>Atoms together</small></div>
+    <div class="k-organism"><h4><span class="swatch"></span>Green = Organism</h4><small>A full section</small></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="lesson1">
+  <div class="shead"><span class="snum">01</span><h2>The 5 levels.</h2></div>
+  <p class="slede">Lesson 1 · Atomic design.</p>
+  <p class="slede">Your Glow dial face, from tiny dots to the full screen.</p>
+
+  <figure>
+    <a href="lesson1_atomic_levels.png" target="_blank" rel="noopener">
+      <img src="lesson1_atomic_levels.png" width="1080" height="3050" alt="The Glow dial face in 5 levels: atoms, molecules, organisms, template, page" loading="lazy">
+    </a>
+    <figcaption>The Glow dial face · tap to open full size</figcaption>
+  </figure>
+  <ul class="parts">
+    <li class="p-neutral"><b>1 Atoms</b><span>tiny dots, single glyphs</span></li>
+    <li class="p-neutral"><b>2 Molecules</b><span>dots grouped into a cluster</span></li>
+    <li class="p-neutral"><b>3 Organisms</b><span>a full dial component</span></li>
+    <li class="p-neutral"><b>4 Template</b><span>the dial placed in its layout</span></li>
+    <li class="p-neutral"><b>5 Page</b><span>the whole screen</span></li>
+  </ul>
+
+  <div class="panelrow">
+    <div class="panel">
+      <h4>Watch the talk</h4>
+      <p class="t">Brad Frost: Atomic Design</p>
+      <small>~20 min · the origin of the 5 levels</small>
+      <a href="https://www.youtube.com/watch?v=W-h1FtNYim4" target="_blank" rel="noopener">Watch ↗</a>
+    </div>
+    <div class="panel">
+      <h4>Do first</h4>
+      <p class="t">Find the parts</p>
+      <small>Any app on your phone</small>
+      <a href="#lesson1" aria-label="Task: find 3 atoms, 1 molecule, 1 organism in any app on your phone">3 atoms · 1 molecule · 1 organism</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="lesson2">
+  <div class="shead"><span class="snum">02</span><h2>Deep breakdown: the breathing app.</h2></div>
+  <p class="slede">Lesson 2 · From your Minimal UI board. App: togetherwithyou.co.</p>
+  <p class="slede">Four layers of one screen: <b>parts → layout → type → why it works.</b></p>
+
+  <div class="layer">
+    <div class="ln">01</div>
+    <div>
+      <h3>Parts</h3>
+      <p class="lt">Layer 1 · what it is made of</p>
+      <figure>
+        <a href="b_breath.jpg" target="_blank" rel="noopener">
+          <img src="b_breath.jpg" width="1080" height="1965" alt="Breathing app with atom, molecule and organism boxes and color swatches" loading="lazy">
+        </a>
+        <figcaption>Parts · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-atom"><b>Atoms</b><span>tab text, arrow icon, 3 colors</span></li>
+        <li class="p-molecule"><b>Molecules</b><span>mood item, start button</span></li>
+        <li class="p-organism"><b>Organism</b><span>mood list</span></li>
+      </ul>
+      <div class="swatches">
+        <span><i style="background:#0B72F0"></i>Blue #0B72F0</span>
+        <span><i style="background:#26C4F4"></i>Sky #26C4F4</span>
+        <span><i style="background:#FEEFE5"></i>Cream #FEEFE5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="ln">02</div>
+    <div>
+      <h3>Layout</h3>
+      <p class="lt">Layer 2 · where things sit</p>
+      <figure>
+        <a href="d_layout.jpg" target="_blank" rel="noopener">
+          <img src="d_layout.jpg" width="1080" height="1795" alt="Breathing app with its zones and edge margins marked" loading="lazy">
+        </a>
+        <figcaption>Layout · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-neutral"><b>Zones</b><span>4: tabs, empty space, list, button</span></li>
+        <li class="p-neutral"><b>Space</b><span>big empty space lets it breathe</span></li>
+        <li class="p-neutral"><b>Margin</b><span>about 20 pt from the left edge</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="ln">03</div>
+    <div>
+      <h3>Text sizes and spacing</h3>
+      <p class="lt">Layer 3 · the type system</p>
+      <figure>
+        <a href="d_type.jpg" target="_blank" rel="noopener">
+          <img src="d_type.jpg" width="1080" height="1795" alt="Breathing app with its text sizes and spacing marked" loading="lazy">
+        </a>
+        <figcaption>Type · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-neutral"><b>Sizes</b><span>only 3 text sizes</span></li>
+        <li class="p-neutral"><b>Scale</b><span>tabs are biggest; small text is about half of the tabs</span></li>
+        <li class="p-neutral"><b>Rhythm</b><span>every list row has the same gap</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="ln">04</div>
+    <div>
+      <h3>Why it works</h3>
+      <p class="lt">Layer 4 · the design logic</p>
+      <figure>
+        <a href="d_why.jpg" target="_blank" rel="noopener">
+          <img src="d_why.jpg" width="1080" height="1795" alt="Breathing app with notes on why the design works" loading="lazy">
+        </a>
+        <figcaption>Why · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-neutral"><b>State</b><span>bright = selected; faded = other choices</span></li>
+        <li class="p-neutral"><b>Scroll</b><span>cut-off words show there is more</span></li>
+        <li class="p-neutral"><b>Thumb</b><span>main taps sit low, near your thumb</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steal">
+    <h4>Steal this</h4>
+    <p>One big soft blur behind plain text.</p>
+  </div>
+
+  <h3 style="margin-top:30px">Rebuild task</h3>
+  <ol class="task">
+    <li>In Figma, make one mood item: a big word, one small line, "1m • 2 sets".</li>
+    <li>Make it a component.</li>
+    <li>Make 5 copies. Change only the words.</li>
+    <li>Put them in a vertical auto layout.</li>
+    <li>Add a big blurred blue circle behind it.</li>
+    <li>Send me a screenshot.</li>
+  </ol>
+</section>
+
+<hr class="rule">
+
+<section id="tracks">
+  <div class="shead"><span class="snum" style="visibility:hidden">00</span><h2>Three tracks. One breakdown each.</h2></div>
+  <p class="slede">From your Are.na boards.</p>
+
+  <div class="tracks">
+    <article class="track">
+      <p class="tk">Track: UI · Board: Minimal UI</p>
+      <h3>Music OS player</h3>
+      <p class="by">Design by geex-arts.com</p>
+      <figure>
+        <a href="b_music.jpg" target="_blank" rel="noopener">
+          <img src="b_music.jpg" width="1080" height="1080" alt="Music OS player, annotated with atoms, molecule and organism" loading="lazy">
+        </a>
+        <figcaption>Music OS player · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-atom"><b>Atoms</b><span>the "Top Mix" text; the fast-forward icon</span></li>
+        <li class="p-molecule"><b>Molecule</b><span>the control wheel: ring + 4 icons + center button</span></li>
+        <li class="p-organism"><b>Organism</b><span>the whole player: speaker dots + wheel</span></li>
+        <li class="p-accent"><b>Steal one thing</b><span>the yellow + black combo</span></li>
+      </ul>
+      <footer>
+        <span class="tbtn hot">Rebuild: make the control wheel in Figma. One component.</span>
+        <a class="tbtn" href="https://www.are.na/block/35893656" target="_blank" rel="noopener">Source on Are.na ↗</a>
+      </footer>
+    </article>
+
+    <article class="track">
+      <p class="tk">Track: Widgets · Board: widget</p>
+      <h3>Weather Widgets</h3>
+      <p class="by">Posted by @slavakornilov on X</p>
+      <p class="idea"><b>Idea:</b> one tile, new data = a component.</p>
+      <figure>
+        <a href="b_weather.jpg" target="_blank" rel="noopener">
+          <img src="b_weather.jpg" width="1080" height="1080" alt="Weather widgets, annotated with atoms, molecule and organism" loading="lazy">
+        </a>
+        <figcaption>Weather Widgets · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-atom"><b>Atoms</b><span>the number "32°"; the compass needle</span></li>
+        <li class="p-molecule"><b>Molecule</b><span>the compass: ring + letters + needle</span></li>
+        <li class="p-organism"><b>Organism</b><span>the two city tiles: name + dot icon + number, used twice</span></li>
+        <li class="p-accent"><b>Steal one thing</b><span>one tile carries all the data; swap the data and it is a new widget</span></li>
+      </ul>
+      <footer>
+        <span class="tbtn hot">Rebuild: make one city tile as a Studio face.</span>
+        <a class="tbtn" href="https://www.are.na/block/28799855" target="_blank" rel="noopener">Source on Are.na ↗</a>
+      </footer>
+    </article>
+
+    <article class="track">
+      <p class="tk">Track: Graphic · Board: Graphic Design</p>
+      <h3>New York City lettering</h3>
+      <p class="by">Posted by @nuformtype on X</p>
+      <figure>
+        <a href="b_nyc.jpg" target="_blank" rel="noopener">
+          <img src="b_nyc.jpg" width="1080" height="1250" alt="New York City retro lettering, annotated with color swatches" loading="lazy">
+        </a>
+        <figcaption>NYC lettering · tap to open full size</figcaption>
+      </figure>
+      <ul class="parts">
+        <li class="p-atom"><b>Atoms</b><span>one letter; three colors: red #FF1C01, cream #FEF6E9, black #000000</span></li>
+        <li class="p-molecule"><b>Molecule</b><span>a word + its black shadow + thin outline</span></li>
+        <li class="p-organism"><b>Organism</b><span>the three stacked words: the lockup</span></li>
+        <li class="p-accent"><b>Steal one thing</b><span>the hard black drop shadow</span></li>
+      </ul>
+      <footer>
+        <span class="tbtn hot">Rebuild: write your name with the same shadow trick.</span>
+        <a class="tbtn" href="https://www.are.na/block/27175507" target="_blank" rel="noopener">Source on Are.na ↗</a>
+      </footer>
+    </article>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="read">
+  <div class="howto">
+    <h4>How to read this site</h4>
+    <p><b>Every image keeps its notes beside it.</b> Tap any image to open it full size, but the breakdown under each one stands on its own: you should be able to learn from a card without ever opening the picture.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="next">
+  <div class="shead"><span class="snum">03</span><h2>After Lesson 2.</h2></div>
+  <p class="slede">Coming next.</p>
+  <div class="next">
+    <div class="row"><span class="n"><b>Lesson 3</b></span><span><span class="w">Figma components.</span><span class="d"> Turn your steal into a reusable part.</span></span></div>
+    <div class="row"><span class="n"><b>Lesson 4</b></span><span><span class="w">Auto layout.</span><span class="d"> Stack and space like the list above.</span></span></div>
+    <div class="row"><span class="n"><b>Lesson 5</b></span><span><span class="w">Variants.</span><span class="d"> Example: a toggle, On / Off.</span></span></div>
+    <div class="row"><span class="n"><b>Then</b></span><span><span class="w">Build your Studio atoms. Rebuild the Glow dial.</span></span></div>
+  </div>
+</section>
+
+<footer class="sitefoot">
+  <hr class="rule">
+  <p style="padding-top:24px">Send a new image to Hark anytime. It becomes your next breakdown.</p>
+  <p class="fine">v1.1 · remixed from <a href="https://hark.com/site/e8fbcc94-59cc-4e1a-9331-761334c5324d?hark_region=us">your Hark v1</a> · every breakdown image keeps its notes beside it</p>
+</footer>
+
+</div>
+</body>
+</html>
